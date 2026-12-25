@@ -83,10 +83,10 @@ floodguard/
 │   │   ├── __init__.py            # Flask App Factory & Blueprint Config
 │   │   ├── config.py              # Environment Variables Configuration
 │   │   ├── routes/                # Endpoints (weather, flood, risk, alerts, ai, location, route)
-│   │   ├── services/               # External APIs (Open-Meteo, Featherless, Geocoding, Cache)
-│   │   ├── risk_engine/            # Risk calculator algorithm & physical thresholds
-│   │   ├── models/                 # SQLAlchemy Database ORM Models
-│   │   └── database/               # Database Connection & Initialization
+│   │   ├── services/              # External APIs (Open-Meteo, Featherless, Geocoding, Cache)
+│   │   ├── risk_engine/           # Risk calculator algorithm & physical thresholds
+│   │   ├── models/                # SQLAlchemy Database ORM Models
+│   │   └── database/              # Database Connection & Initialization
 │   ├── run.py                     # Backend Entry Point Script
 │   ├── requirements.txt           # Python Package Dependencies
 │   └── .env.example               # Template for Backend Environment Variables
@@ -100,7 +100,6 @@ floodguard/
 │   ├── package.json
 │   └── vite.config.js
 │
-├── PROJECT_DOCUMENTATION_FOR_TEACHER.md  # Detailed Academic Documentation
 └── README.md                              # Main GitHub Documentation
 ```
 
