@@ -104,10 +104,34 @@ export const api = {
   getAlerts: (lat, lon, name) =>
     unwrap(client.get("/api/alerts", { params: { lat, lon, name } })),
 
-  searchLocation: (q) => unwrap(client.get("/api/location/search", { params: { q } })),
+  searchLocation: (q) =>
+    unwrap(client.get("/api/location/search", { params: { q } })).catch(() =>
+      axios
+        .get("https://nominatim.openstreetmap.org/search", {
+          params: { q, format: "jsonv2", limit: 5, addressdetails: 1 },
+        })
+        .then((res) =>
+          (res.data || []).map((r) => ({
+            name: r.display_name,
+            latitude: parseFloat(r.lat),
+            longitude: parseFloat(r.lon),
+            type: r.type,
+            country: r.address?.country,
+          }))
+        )
+    ),
 
   reverseGeocode: (lat, lon) =>
-    unwrap(client.get("/api/location/reverse", { params: { lat, lon } })),
+    unwrap(client.get("/api/location/reverse", { params: { lat, lon } })).catch(() =>
+      axios
+        .get("https://nominatim.openstreetmap.org/reverse", {
+          params: { lat, lon, format: "jsonv2" },
+        })
+        .then((res) => ({
+          name: res.data?.display_name || `${lat.toFixed(4)}, ${lon.toFixed(4)}`,
+          country: res.data?.address?.country,
+        }))
+    ),
 
   getImportantLocations: (lat, lon, radius = 5000) =>
     unwrap(client.get("/api/location/important", { params: { lat, lon, radius } })),
